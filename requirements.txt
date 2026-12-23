@@ -1,0 +1,7 @@
+# Runtime
+meshtastic==2.7.11
+cryptography==51.0.1
+protobuf==7.37.1
+paho-mqtt==2.1.0
+# Tests
+pytest==9.2.0

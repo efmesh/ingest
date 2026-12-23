@@ -1,0 +1,111 @@
+{
+ "type": "FeatureCollection",
+ "name": "FAKE stages for tests - not real EF geometry",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Stage A (fake)",
+    "gateways": [
+     "!a0000001"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -86.37,
+       43.7
+      ],
+      [
+       -86.364,
+       43.7
+      ],
+      [
+       -86.364,
+       43.706
+      ],
+      [
+       -86.37,
+       43.706
+      ],
+      [
+       -86.37,
+       43.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Stage B (fake)",
+    "gateways": [
+     "!b0000001"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -86.36,
+       43.7
+      ],
+      [
+       -86.354,
+       43.7
+      ],
+      [
+       -86.354,
+       43.706
+      ],
+      [
+       -86.36,
+       43.706
+      ],
+      [
+       -86.36,
+       43.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Stage C (fake)"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -86.35,
+       43.7
+      ],
+      [
+       -86.344,
+       43.7
+      ],
+      [
+       -86.344,
+       43.706
+      ],
+      [
+       -86.35,
+       43.706
+      ],
+      [
+       -86.35,
+       43.7
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
