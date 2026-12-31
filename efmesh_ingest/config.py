@@ -44,9 +44,10 @@ class Config:
     # Per-gateway token bucket: sustained envelopes/second and burst size.
     gateway_rate_per_s: float = 20.0
     gateway_burst: float = 200.0
-    # Presence: a node counts if heard within this window (seconds). Also the
+    # Presence: a node counts if heard within this window (seconds): 35 min, so a radio
+    # standing still (EF firmware reports every 30 min) still counts (owner 12-30). Also the
     # grace window after the daily pseudonym-key rotation (pseudo.py, M8).
-    presence_window_s: float = 15 * 60
+    presence_window_s: float = 35 * 60
     # Daily node-pseudonym key rotation: 06:00 EF time (Rothbury, MI).
     rotation_tz: str = "America/Detroit"
     rotation_hour: int = 6

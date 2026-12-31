@@ -114,15 +114,15 @@ def test_busy_window_boundary_across_rotation(ing):
     for n in (1, 2, 3):                            # three are heard again (no new position)
         tel(ing, n, 200 + n, ef(27, 6, 3))
     assert present(ing, ef(27, 6, 4)) == 6         # re-keyed with their cell, not double-counted
-    assert present(ing, ef(27, 6, 5, 1)) == 3      # 4-6: 05:50 + 15 min passed, as without rotation
+    assert present(ing, ef(27, 6, 25, 1)) == 3     # 4-6: 05:50 + 35 min passed, as without rotation
     assert ing.db.conn.execute("SELECT COUNT(*) FROM nodes").fetchone()[0] == 7
-    tel(ing, 99, 2, ef(27, 6, 14, 59))             # grace not over yet
+    tel(ing, 99, 2, ef(27, 6, 34, 59))             # grace not over yet
     assert ing.day_keys.prev is not None
-    tel(ing, 99, 3, ef(27, 6, 15, 0))              # rotation + presence window: retire
+    tel(ing, 99, 3, ef(27, 6, 35, 0))              # rotation + presence window: retire
     assert ing.day_keys.prev is None
-    # 4-6 were last heard 05:50 (25 min ago): not present without rotation either.
+    # 4-6 were last heard 05:50 (45 min ago): not present without rotation either.
     # 1-3 keep their 05:50 cell under today's key.
-    assert present(ing, ef(27, 6, 15, 1)) == 3
+    assert present(ing, ef(27, 6, 35, 1)) == 3
     assert ing.db.conn.execute("SELECT COUNT(*) FROM nodes").fetchone()[0] == 4
 
 

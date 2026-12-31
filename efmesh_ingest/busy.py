@@ -11,7 +11,7 @@
 
 A node is present at a stage when its last coarse cell mostly overlaps the
 stage polygon AND a trusted gateway (msh/EFT) relayed a packet from it in the
-last window (15 min). The cell, too, comes only from position packets a trusted
+last window (35 min, config.presence_window_s). The cell, too, comes only from position packets a trusted
 gateway relayed (ingest.py): on the public root anyone can forge positions and
 packet ids with the published channel keys, so public-only evidence never moves
 a busy level. See README "Busy evidence: trusted gateways only".

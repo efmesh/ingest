@@ -65,7 +65,7 @@ packet id on msh/EF can't move a node off its trusted gateway.
   HMAC-SHA256(day_key, node id) truncated to 16 bytes (`efmesh_ingest/pseudo.py`). `day_key` is
   32 random bytes held only in the ingest process's memory (never logged or written).
 - It rotates at **06:00 EF time** each morning (America/Detroit; EDT/EST handled), when the camps
-  are quietest. The previous key is kept in memory for one presence window (15 min). A node heard
+  are quietest. The previous key is kept in memory for one presence window (35 min). A node heard
   in that window has its row moved to today's pseudonym, cell included, so busy counts neither
   drop nor double. Then the previous key is zeroed and every row still under it is deleted and
   scrubbed. Busy and k-anon behaviour are unchanged at the boundary
@@ -75,13 +75,13 @@ packet id on msh/EF can't move a node off its trusted gateway.
   per-process, memory-only key that also keys `ct_digest`. Dedupe holds across the rotation, and
   no two rows of one node can be linked.
 - A restart makes new keys, so rows from the previous process are unlinkable: they are deleted
-  at start. Busy reads low for up to 15 min after a restart, and a late copy of a packet from
+  at start. Busy reads low for up to 35 min after a restart, and a late copy of a packet from
   before the restart can count once more.
 - The bot's "check" (`Ingestor.node_status` and `GET /node/<num>/status`) computes the asking id's
   pseudonyms (today's, plus yesterday's in the grace window) at query time.
 - Deletion by node id deletes today's pseudonym row and that node's packets the ingester still
   remembers, and adds the id to `suppressed`. Older pseudonyms can't be linked to the id and
-  expire at the next rotation + 15 min. The purge CLI has no keys: it records the request, and
+  expire at the next rotation + 35 min. The purge CLI has no keys: it records the request, and
   the running ingest deletes within `--flush-seconds`.
 - Site wording: "Deleted immediately; nothing older than a day is linkable to your node."
 - Old DB files keyed by raw ids: `nodes` and `packets` are rebuilt empty on open and scrubbed.

@@ -55,9 +55,9 @@ def test_presence_window(env):
         place(ing, n, A, T0, pid=n)
     ing.flush()
     assert present(ing, T0 + 60)["Stage A (fake)"] == 7
-    # 16 min later with nothing heard: nobody present.
-    assert present(ing, T0 + 16 * 60)["Stage A (fake)"] == 0
-    assert stage(pub.busy_index(ing.db, STAGES, T0 + 16 * 60), "Stage A (fake)")["level"] is None
+    # 36 min later (window 35 min) with nothing heard: nobody present.
+    assert present(ing, T0 + 36 * 60)["Stage A (fake)"] == 0
+    assert stage(pub.busy_index(ing.db, STAGES, T0 + 36 * 60), "Stage A (fake)")["level"] is None
     # F10: no new position, but telemetry heard -> present at last cell again.
     for n in range(1, 8):
         heard(ing, n, T0 + 6 * 3600, pid=1000 + n)
