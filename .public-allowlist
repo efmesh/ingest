@@ -1,0 +1,8 @@
+# False positives for efmesh-app/scripts/export-public.sh: <path-glob> <rule> <regex>
+# GPL-3.0 licence text ("IN NO EVENT ... WILL ANY COPYRIGHT HOLDER"): legal wording, not a name.
+LICENSE names \bWILL\b
+# Made-up example paths in tests that check the busy/heat export refuses web-root locations; no real machine.
+tests/test_heat.py path "/home/ef/efmesh-pages/site/organiser/data/heat\.json"
+tests/test_m6_busy_path.py path "/home/ef/(public_html|efmesh-pages/site/data)/busy\.json"
+# Test parameter: a private-LAN address the status server must refuse to bind to (not a real host).
+tests/test_status_server.py ip "192\.168\.1\.5", "10\.0\.0\.1"
